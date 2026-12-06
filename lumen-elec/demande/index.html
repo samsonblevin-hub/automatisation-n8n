@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14213d">
+<title>Lumen Élec – votre demande</title>
+<style>
+  :root { --bleu: #14213d; --jaune: #fca311; --fond: #f5f6f8; --texte: #1d2433; --gris: #5b6475; --bord: #d9dde4; --vert: #1f8a5b; --rouge: #c0392b; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--fond); color: var(--texte); font-size: 17px; line-height: 1.45; }
+  header { background: var(--bleu); color: #fff; padding: 18px 20px 16px; padding-top: max(18px, env(safe-area-inset-top)); }
+  header .marque { font-size: 20px; font-weight: 700; letter-spacing: .2px; }
+  header .marque span { color: var(--jaune); }
+  header .sous { font-size: 14px; opacity: .8; margin-top: 2px; }
+  .barre { height: 5px; background: rgba(255,255,255,.18); border-radius: 3px; margin-top: 14px; overflow: hidden; }
+  .barre div { height: 100%; width: 20%; background: var(--jaune); border-radius: 3px; transition: width .3s ease; }
+  main { max-width: 520px; margin: 0 auto; padding: 22px 18px 120px; }
+  .ecran { display: none; animation: entree .25s ease; }
+  .ecran.actif { display: block; }
+  @keyframes entree { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+  .etape { font-size: 13px; font-weight: 600; color: var(--gris); text-transform: uppercase; letter-spacing: .6px; }
+  h1 { font-size: 24px; margin: 4px 0 6px; line-height: 1.25; }
+  .aide { color: var(--gris); margin: 0 0 18px; font-size: 15px; }
+  .choix { display: grid; gap: 10px; margin-bottom: 18px; }
+  .choix.deux { grid-template-columns: 1fr 1fr; }
+  .carte { display: flex; align-items: center; gap: 12px; width: 100%; padding: 15px 16px; background: #fff; border: 2px solid var(--bord); border-radius: 14px; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+  .carte .ico { font-size: 24px; width: 30px; text-align: center; }
+  .carte .lib { font-weight: 600; }
+  .carte .det { display: block; font-size: 13px; color: var(--gris); font-weight: 400; }
+  .carte.choisi { border-color: var(--bleu); background: #eef1f8; }
+  .carte.urgent.choisi { border-color: var(--rouge); background: #fdf0ee; }
+  .puce { padding: 12px 10px; text-align: center; justify-content: center; font-weight: 600; font-size: 15px; }
+  label.titre { display: block; font-weight: 600; margin: 16px 0 6px; }
+  label.titre small { font-weight: 400; color: var(--gris); }
+  input[type=text], input[type=tel], input[type=email], textarea { width: 100%; padding: 14px; font: inherit; font-size: 17px; border: 2px solid var(--bord); border-radius: 12px; background: #fff; color: var(--texte); }
+  input:focus, textarea:focus { outline: none; border-color: var(--bleu); }
+  textarea { min-height: 130px; resize: vertical; }
+  .rangee { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
+  .photos { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .vignette { position: relative; width: 84px; height: 84px; border-radius: 12px; overflow: hidden; background: #ddd; }
+  .vignette img { width: 100%; height: 100%; object-fit: cover; }
+  .vignette button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 15px; line-height: 26px; padding: 0; }
+  .ajout { width: 84px; height: 84px; border: 2px dashed var(--bord); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--gris); font-size: 13px; background: #fff; cursor: pointer; }
+  .ajout b { font-size: 24px; color: var(--bleu); }
+  .accord { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; padding: 14px; background: #fff; border: 2px solid var(--bord); border-radius: 12px; font-size: 14px; color: var(--gris); }
+  .accord input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--bleu); flex: none; }
+  .erreur { color: var(--rouge); font-size: 14px; margin-top: 8px; min-height: 1px; }
+  .pied { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(245,246,248,.96); border-top: 1px solid var(--bord); padding: 12px 18px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .pied .dedans { max-width: 520px; margin: 0 auto; display: flex; gap: 10px; }
+  .btn { flex: 1; padding: 16px; border-radius: 14px; border: 0; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
+  .btn.principal { background: var(--bleu); color: #fff; }
+  .btn.principal:disabled { opacity: .6; }
+  .btn.retour { flex: 0 0 64px; background: #fff; border: 2px solid var(--bord); color: var(--texte); }
+  .fin { text-align: center; padding-top: 30px; }
+  .fin .rond { width: 76px; height: 76px; border-radius: 50%; background: var(--vert); color: #fff; font-size: 40px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+  .fin .alerte { text-align: left; background: #fdf0ee; border: 2px solid #f3c6bf; border-radius: 12px; padding: 14px; margin-top: 18px; font-size: 15px; }
+  .fin .ref { color: var(--gris); font-size: 14px; margin-top: 18px; }
+  .cache { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .note { font-size: 12px; color: var(--gris); text-align: center; margin-top: 26px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marque">⚡ Lumen <span>Élec</span></div>
+  <div class="sous" id="sous">Votre demande en 2 minutes</div>
+  <div class="barre"><div id="progression"></div></div>
+</header>
+
+<main>
+  <!-- 1 · Le besoin -->
+  <section class="ecran actif" data-n="1">
+    <div class="etape">Étape 1 sur 5</div>
+    <h1>De quoi avez-vous besoin ?</h1>
+    <p class="aide" id="accueil">Nous n’avons pas pu décrocher. Dites-nous ce qu’il vous faut : on vous rappelle avec la bonne réponse.</p>
+    <div class="choix" id="besoins"></div>
+    <div class="erreur" id="err1"></div>
+  </section>
+
+  <!-- 2 · La description -->
+  <section class="ecran" data-n="2">
+    <div class="etape">Étape 2 sur 5</div>
+    <h1>Décrivez votre besoin</h1>
+    <p class="aide">Quelques mots suffisent. Une photo nous aide beaucoup.</p>
+    <textarea id="description" maxlength="3000"></textarea>
+    <div class="erreur" id="err2"></div>
+    <label class="titre">Photos <small>(facultatif, 3 maximum)</small></label>
+    <div class="photos" id="photos">
+      <label class="ajout" id="ajout"><b>+</b>Photo<input type="file" id="fichier" accept="image/*" multiple class="cache"></label>
+    </div>
+  </section>
+
+  <!-- 3 · Le projet -->
+  <section class="ecran" data-n="3">
+    <div class="etape">Étape 3 sur 5</div>
+    <h1>Votre projet</h1>
+    <label class="titre">Quand souhaitez-vous les travaux ?</label>
+    <div class="choix" id="delais"></div>
+    <label class="titre">Le lieu</label>
+    <div class="choix deux" id="lieux"></div>
+    <label class="titre">Quand préférez-vous être rappelé ?</label>
+    <div class="choix deux" id="rappels"></div>
+    <div class="erreur" id="err3"></div>
+  </section>
+
+  <!-- 4 · Les coordonnées -->
+  <section class="ecran" data-n="4">
+    <div class="etape">Étape 4 sur 5</div>
+    <h1>Vos informations</h1>
+    <div class="choix deux" id="clients"></div>
+    <div id="bloc-entreprise" style="display:none">
+      <label class="titre" for="entreprise">Nom de l’entreprise</label>
+      <input type="text" id="entreprise" autocomplete="organization" maxlength="120">
+    </div>
+    <label class="titre" for="prenom">Prénom</label>
+    <input type="text" id="prenom" autocomplete="given-name" maxlength="60">
+    <label class="titre" for="nom">Nom</label>
+    <input type="text" id="nom" autocomplete="family-name" maxlength="60">
+    <label class="titre" for="tel">Téléphone <small>(vérifiez-le : c’est là qu’on vous rappelle)</small></label>
+    <input type="tel" id="tel" autocomplete="tel" inputmode="tel" maxlength="20">
+    <label class="titre" for="email">E-mail <small>(pour recevoir le devis, facultatif)</small></label>
+    <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="120">
+    <div class="erreur" id="err4"></div>
+  </section>
+
+  <!-- 5 · L'adresse -->
+  <section class="ecran" data-n="5">
+    <div class="etape">Étape 5 sur 5</div>
+    <h1>L’adresse du chantier</h1>
+    <label class="titre" for="adresse">Adresse</label>
+    <input type="text" id="adresse" autocomplete="street-address" maxlength="200" placeholder="12 rue des Lilas">
+    <div class="rangee">
+      <div><label class="titre" for="cp">Code postal</label><input type="text" id="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="22370"></div>
+      <div><label class="titre" for="ville">Ville</label><input type="text" id="ville" autocomplete="address-level2" maxlength="80" placeholder="Pléneuf-Val-André"></div>
+    </div>
+    <label class="accord"><input type="checkbox" id="accord"><span>J’accepte que mes informations servent uniquement à traiter ma demande. Elles ne sont ni revendues ni partagées.</span></label>
+    <input type="text" id="site_web" class="cache" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="erreur" id="err5"></div>
+  </section>
+
+  <!-- Fin -->
+  <section class="ecran fin" data-n="6">
+    <div class="rond">✓</div>
+    <h1 id="merci">Merci !</h1>
+    <p id="message-fin"></p>
+    <div class="alerte" id="alerte-urgence" style="display:none"></div>
+    <div class="ref" id="ref-fin"></div>
+  </section>
+
+  <p class="note" id="note">Vos informations servent uniquement à traiter votre demande.</p>
+</main>
+
+<div class="pied" id="pied">
+  <div class="dedans">
+    <button class="btn retour" id="retour" type="button" aria-label="Revenir à l’étape précédente" style="display:none">←</button>
+    <button class="btn principal" id="suivant" type="button">Suivant</button>
+  </div>
+</div>
+
+<script>
+// ===================== RÉGLAGES DE L'ARTISAN (on ne change que ce bloc pour un autre client) =====================
+const CONFIG = {
+  entreprise: 'Lumen Élec',
+  gerant: 'Marc',
+  adresse_envoi: 'https://oversight-briar-ridden.ngrok-free.dev/webhook/demande-client',
+  besoins: [
+    { nom: 'Dépannage', ico: '⚡', det: 'Panne, coupure, disjoncteur qui saute', exemple: 'Ex. : plus de courant dans la cuisine depuis ce matin, le disjoncteur saute dès que je rallume.' },
+    { nom: 'Installation', ico: '🔌', det: 'Prises, éclairage, borne de recharge…', exemple: 'Ex. : installer une borne de recharge dans le garage, à environ 10 m du tableau électrique.' },
+    { nom: 'Rénovation', ico: '🏠', det: 'Mise aux normes, tableau, rénovation complète', exemple: 'Ex. : remettre aux normes l’électricité d’une maison des années 70 (tableau, prises, terre).' },
+    { nom: 'Fabrication', ico: '🛠️', det: 'Ouvrage sur mesure', exemple: 'Ex. : fabriquer et poser un coffret électrique sur mesure pour mon atelier.' },
+    { nom: 'Autre', ico: '💬', det: 'Une question, un conseil', exemple: 'Ex. : une question sur une facture, un conseil avant des travaux…' }
+  ],
+  delais: ['Urgent', 'Sous 2 semaines', 'Sous 1 mois', 'Sous 6 mois', 'Pas de date fixe'],
+  lieux: ['Maison', 'Appartement', 'Local professionnel', 'Autre'],
+  rappels: ['Le matin (8 h - 12 h)', 'Le midi (12 h - 14 h)', 'En fin de journée (17 h - 19 h)', 'Peu importe'],
+  clients: ['Un particulier', 'Un professionnel'],
+  conseil_urgence: 'En attendant, si vous sentez une odeur de brûlé ou voyez des étincelles, coupez le disjoncteur général et ne touchez pas aux fils.'
+};
+// ================================================================================================================
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const R = { ref: (params.get('ref') || '').slice(0, 20), tel_appel: (params.get('tel') || '').slice(0, 20), besoin: '', delai: '', lieu: '', rappel: '', client: '' };
+let ecran = 1; const photos = [];
+
+// Les choix en grosses cartes faciles à toucher
+function cartes(id, liste, cle, opts = {}) {
+  const zone = $(id);
+  liste.forEach(item => {
+    const o = typeof item === 'string' ? { nom: item } : item;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'carte' + (opts.puce ? ' puce' : '') + (o.nom === 'Urgent' ? ' urgent' : '');
+    b.innerHTML = (o.ico ? '<span class="ico">' + o.ico + '</span>' : '') + '<span class="lib">' + (o.nom === 'Urgent' ? '🚨 ' : '') + o.nom + (o.det ? '<span class="det">' + o.det + '</span>' : '') + '</span>';
+    b.onclick = () => {
+      R[cle] = o.valeur || o.nom; zone.querySelectorAll('.carte').forEach(c => c.classList.toggle('choisi', c === b));
+      document.querySelectorAll('.erreur').forEach(e => e.textContent = '');
+      if (opts.apres) opts.apres(o);
+    };
+    zone.appendChild(b);
+  });
+}
+cartes('besoins', CONFIG.besoins, 'besoin', { apres: o => { $('description').placeholder = o.exemple; setTimeout(() => aller(2), 180); } });
+cartes('delais', CONFIG.delais, 'delai');
+cartes('lieux', CONFIG.lieux, 'lieu', { puce: true });
+cartes('rappels', CONFIG.rappels.map(r => ({ nom: r.replace(/\s*\(.*\)$/, ''), det: (r.match(/\((.*)\)/) || [])[1], valeur: r })), 'rappel', { puce: true });
+cartes('clients', CONFIG.clients, 'client', { puce: true, apres: o => { $('bloc-entreprise').style.display = o.nom === 'Un professionnel' ? 'block' : 'none'; } });
+if (R.tel_appel) $('tel').value = R.tel_appel.replace(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5');
+$('accueil').textContent = R.ref ? 'Nous n’avons pas pu décrocher. Dites-nous ce qu’il vous faut : ' + CONFIG.gerant + ' vous rappelle avec la bonne réponse.' : 'Dites-nous ce qu’il vous faut : ' + CONFIG.gerant + ' vous rappelle avec la bonne réponse.';
+
+// Les photos : réduites dans le téléphone avant l'envoi (plus rapide, même en 4G faible)
+$('fichier').onchange = async e => {
+  for (const f of [...e.target.files]) {
+    if (photos.length >= 3) break;
+    try { photos.push(await reduire(f)); } catch (_) {}
+  }
+  e.target.value = ''; dessinerPhotos();
+};
+function reduire(f) {
+  return new Promise((ok, ko) => {
+    const img = new Image(); const url = URL.createObjectURL(f);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => b ? ok(b) : ko(), 'image/jpeg', 0.82);
+    };
+    img.onerror = ko; img.src = url;
+  });
+}
+function dessinerPhotos() {
+  const zone = $('photos'); zone.querySelectorAll('.vignette').forEach(v => v.remove());
+  photos.forEach((b, i) => {
+    const v = document.createElement('div'); v.className = 'vignette';
+    v.innerHTML = '<img alt="Photo ' + (i + 1) + '"><button type="button" aria-label="Retirer la photo">✕</button>';
+    v.querySelector('img').src = URL.createObjectURL(b);
+    v.querySelector('button').onclick = () => { photos.splice(i, 1); dessinerPhotos(); };
+    zone.insertBefore(v, $('ajout'));
+  });
+  $('ajout').style.display = photos.length >= 3 ? 'none' : 'flex';
+}
+
+// Vérifier chaque écran avant de passer au suivant
+const val = id => $(id).value.trim();
+function verifier(n) {
+  const err = m => { $('err' + n).textContent = m; return false; };
+  if (n === 1 && !R.besoin) return err('Choisissez une réponse.');
+  if (n === 2 && val('description').length < 3) return err('Décrivez votre besoin en quelques mots.');
+  if (n === 3 && (!R.delai || !R.lieu || !R.rappel)) return err('Répondez aux trois questions.');
+  if (n === 4) {
+    if (!R.client) return err('Dites-nous si vous êtes un particulier ou un professionnel.');
+    if (!val('prenom') || !val('nom')) return err('Indiquez votre prénom et votre nom.');
+    if (!/^(\+33|0)\s?[1-9](?:[\s.\-]?\d{2}){4}$/.test(val('tel').replace(/ /g, ' '))) return err('Vérifiez votre numéro de téléphone (10 chiffres).');
+    if (val('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) return err('Vérifiez votre e-mail.');
+  }
+  if (n === 5) {
+    if (!val('adresse') || !val('ville')) return err('Indiquez l’adresse et la ville.');
+    if (!/^\d{5}$/.test(val('cp'))) return err('Le code postal a 5 chiffres.');
+    if (!$('accord').checked) return err('Cochez la case d’accord pour envoyer votre demande.');
+  }
+  return true;
+}
+function aller(n) {
+  ecran = n;
+  document.querySelectorAll('.ecran').forEach(s => s.classList.toggle('actif', Number(s.dataset.n) === n));
+  $('progression').style.width = Math.min(100, n * 20) + '%';
+  $('retour').style.display = n > 1 && n < 6 ? 'block' : 'none';
+  $('suivant').textContent = n === 5 ? 'Envoyer ma demande' : 'Suivant';
+  $('pied').style.display = n === 6 ? 'none' : 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n === 2) setTimeout(() => $('description').focus(), 300);
+}
+$('retour').onclick = () => aller(Math.max(1, ecran - 1));
+$('suivant').onclick = () => { if (!verifier(ecran)) return; if (ecran < 5) aller(ecran + 1); else envoyer(); };
+
+// Un seul envoi, à la fin
+async function envoyer() {
+  const b = $('suivant'); b.disabled = true; b.textContent = 'Envoi en cours…';
+  const fd = new FormData();
+  const champs = { ref: R.ref, tel_appel: R.tel_appel, besoin: R.besoin, description: val('description'), delai: R.delai, lieu: R.lieu, rappel: R.rappel,
+    client: R.client.replace(/^Un /, '').replace(/^p/, 'P'), entreprise: val('entreprise'), prenom: val('prenom'), nom: val('nom'), tel: val('tel'),
+    email: val('email'), adresse: val('adresse'), code_postal: val('cp'), ville: val('ville'), accord: $('accord').checked ? 'oui' : 'non', site_web: val('site_web') };
+  Object.entries(champs).forEach(([k, v]) => fd.append(k, v));
+  photos.forEach((p, i) => fd.append('photo' + (i + 1), p, 'photo-' + (i + 1) + '.jpg'));
+  const stop = new AbortController(); const minuteur = setTimeout(() => stop.abort(), 60000);
+  try {
+    const rep = await fetch(CONFIG.adresse_envoi, { method: 'POST', body: fd, signal: stop.signal });
+    clearTimeout(minuteur);
+    if (!rep.ok) throw new Error('HTTP ' + rep.status);
+    finir();
+  } catch (e) {
+    clearTimeout(minuteur); b.disabled = false; b.textContent = 'Réessayer l’envoi';
+    $('err5').textContent = 'Votre demande n’a pas pu partir (connexion). Vérifiez votre réseau et touchez « Réessayer l’envoi ». Vos réponses sont gardées.';
+  }
+}
+function finir() {
+  const urgent = R.delai === 'Urgent';
+  const creneau = R.rappel.replace(/\s*\(.*\)$/, '').toLowerCase();
+  $('merci').textContent = 'Merci ' + val('prenom') + ' !';
+  $('message-fin').textContent = urgent
+    ? 'Votre demande est notée comme urgente : ' + CONFIG.gerant + ' vous rappelle au plus vite au ' + val('tel') + '.'
+    : CONFIG.gerant + ' vous rappelle ' + (creneau && creneau !== 'peu importe' ? creneau + ' ' : '') + 'au ' + val('tel') + '.';
+  if (urgent) { $('alerte-urgence').style.display = 'block'; $('alerte-urgence').textContent = '⚠️ ' + CONFIG.conseil_urgence; }
+  if (R.ref) $('ref-fin').textContent = 'Votre référence : ' + R.ref;
+  $('sous').textContent = 'Demande envoyée'; $('note').style.display = 'none';
+  aller(6);
+}
+aller(1);
+</script>
+</body>
+</html>
