@@ -99,8 +99,6 @@
     <div class="choix" id="delais"></div>
     <label class="titre">Le lieu</label>
     <div class="choix deux" id="lieux"></div>
-    <label class="titre">Quand préférez-vous être rappelé ?</label>
-    <div class="choix deux" id="rappels"></div>
     <div class="erreur" id="err3"></div>
   </section>
 
@@ -173,7 +171,6 @@ const CONFIG = {
   ],
   delais: ['Urgent', 'Sous 2 semaines', 'Sous 1 mois', 'Sous 6 mois', 'Pas de date fixe'],
   lieux: ['Maison', 'Appartement', 'Local professionnel', 'Autre'],
-  rappels: ['Le matin (8 h - 12 h)', 'Le midi (12 h - 14 h)', 'En fin de journée (17 h - 19 h)', 'Peu importe'],
   clients: ['Un particulier', 'Un professionnel'],
   conseil_urgence: 'En attendant, si vous sentez une odeur de brûlé ou voyez des étincelles, coupez le disjoncteur général et ne touchez pas aux fils.'
 };
@@ -203,7 +200,6 @@ function cartes(id, liste, cle, opts = {}) {
 cartes('besoins', CONFIG.besoins, 'besoin', { apres: o => { $('description').placeholder = o.exemple; setTimeout(() => aller(2), 180); } });
 cartes('delais', CONFIG.delais, 'delai');
 cartes('lieux', CONFIG.lieux, 'lieu', { puce: true });
-cartes('rappels', CONFIG.rappels.map(r => ({ nom: r.replace(/\s*\(.*\)$/, ''), det: (r.match(/\((.*)\)/) || [])[1], valeur: r })), 'rappel', { puce: true });
 cartes('clients', CONFIG.clients, 'client', { puce: true, apres: o => { $('bloc-entreprise').style.display = o.nom === 'Un professionnel' ? 'block' : 'none'; } });
 if (R.tel_appel) $('tel').value = R.tel_appel.replace(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5');
 $('accueil').textContent = R.ref ? 'Nous n’avons pas pu décrocher. Dites-nous ce qu’il vous faut : ' + CONFIG.gerant + ' vous rappelle avec la bonne réponse.' : 'Dites-nous ce qu’il vous faut : ' + CONFIG.gerant + ' vous rappelle avec la bonne réponse.';
@@ -246,7 +242,7 @@ function verifier(n) {
   const err = m => { $('err' + n).textContent = m; return false; };
   if (n === 1 && !R.besoin) return err('Choisissez une réponse.');
   if (n === 2 && val('description').length < 3) return err('Décrivez votre besoin en quelques mots.');
-  if (n === 3 && (!R.delai || !R.lieu || !R.rappel)) return err('Répondez aux trois questions.');
+  if (n === 3 && (!R.delai || !R.lieu)) return err('Répondez aux deux questions.');
   if (n === 4) {
     if (!R.client) return err('Dites-nous si vous êtes un particulier ou un professionnel.');
     if (!val('prenom') || !val('nom')) return err('Indiquez votre prénom et votre nom.');
@@ -277,7 +273,7 @@ $('suivant').onclick = () => { if (!verifier(ecran)) return; if (ecran < 5) alle
 async function envoyer() {
   const b = $('suivant'); b.disabled = true; b.textContent = 'Envoi en cours…';
   const fd = new FormData();
-  const champs = { ref: R.ref, tel_appel: R.tel_appel, besoin: R.besoin, description: val('description'), delai: R.delai, lieu: R.lieu, rappel: R.rappel,
+  const champs = { ref: R.ref, tel_appel: R.tel_appel, besoin: R.besoin, description: val('description'), delai: R.delai, lieu: R.lieu,
     client: R.client.replace(/^Un /, '').replace(/^p/, 'P'), entreprise: val('entreprise'), prenom: val('prenom'), nom: val('nom'), tel: val('tel'),
     email: val('email'), adresse: val('adresse'), code_postal: val('cp'), ville: val('ville'), accord: $('accord').checked ? 'oui' : 'non', site_web: val('site_web') };
   Object.entries(champs).forEach(([k, v]) => fd.append(k, v));
@@ -295,11 +291,10 @@ async function envoyer() {
 }
 function finir() {
   const urgent = R.delai === 'Urgent';
-  const creneau = R.rappel.replace(/\s*\(.*\)$/, '').toLowerCase();
   $('merci').textContent = 'Merci ' + val('prenom') + ' !';
   $('message-fin').textContent = urgent
     ? 'Votre demande est notée comme urgente : ' + CONFIG.gerant + ' vous rappelle au plus vite au ' + val('tel') + '.'
-    : CONFIG.gerant + ' vous rappelle ' + (creneau && creneau !== 'peu importe' ? creneau + ' ' : '') + 'au ' + val('tel') + '.';
+    : CONFIG.gerant + ' vous rappelle dès que possible au ' + val('tel') + '.';
   if (urgent) { $('alerte-urgence').style.display = 'block'; $('alerte-urgence').textContent = '⚠️ ' + CONFIG.conseil_urgence; }
   if (R.ref) $('ref-fin').textContent = 'Votre référence : ' + R.ref;
   $('sous').textContent = 'Demande envoyée'; $('note').style.display = 'none';
